@@ -1,6 +1,6 @@
-var V='ezo-pro-v7';
+var V='ezo-medikal-v8';
 var FILES=['./','./index.html','./style.css','./config.js','./app.js','./stock.js','./orders.js','./export.js','./manifest.json','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(FILES)}));self.skipWaiting()});
+self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(async function(c){for(const f of FILES){try{await c.add(f)}catch(err){console.warn('Cache skipped:',f,err)}}}));self.skipWaiting()});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V}).map(function(x){return caches.delete(x)}))}));self.clients.claim()});
 self.addEventListener('fetch',function(e){
   var r=e.request,u=new URL(r.url);
